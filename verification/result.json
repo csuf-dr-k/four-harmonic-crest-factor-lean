@@ -1,0 +1,17 @@
+{
+  "result": "proved",
+  "first_verified_at": "2026-12-22T17:28:05+00:00",
+  "source_sha256": "943b1b665df2fc4738fa4ceb3d336d20e62de09f0af45171227e25e712e5e300",
+  "declarations": [
+    {
+      "file": "Research/Claim/Main.lean",
+      "name": "CFM.Four.caseA",
+      "statement": "CFM.Four.caseA : ∃ q,\n  CFM.Four.Contact.InBox q ∧\n    CFM.Four.Contact.equations q = 0 ∧\n      (∀ (r : CFM.Four.Contact.Vec), CFM.Four.Contact.InBox r ∧ CFM.Four.Contact.equations r = 0 → r = q) ∧\n        CFM.Four.Feasible (q 0) (q 1) (q 2) (q 3) (q 4) (q 5) (q 10) ∧\n          CFM.Four.optimalPeak = q 10 / √8 ∧\n            (∃ a b c d, CFM.Four.peak a b c d = q 10 / √8) ∧\n              ∀ (a b c d : ℝ),\n                (∃ t ∈ Set.Icc 0 1, |CFM.Four.unitWave a b c d t| = CFM.Four.peak a b c d) ∧\n                  q 10 / √8 ≤ CFM.Four.peak a b c d ∧\n                    (CFM.Four.peak a b c d = q 10 / √8 ↔\n                        CFM.Four.Orbit q (Real.cos (b - 2 * a)) (Real.sin (b - 2 * a)) (Real.cos (c - 3 * a))\n                          (Real.sin (c - 3 * a)) (Real.cos (d - 4 * a)) (Real.sin (d - 4 * a))) ∧\n                      CFM.Four.rms a b c d = 1 / 2 ∧ CFM.Four.crestFactor a b c d = 2 * CFM.Four.peak a b c d",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ]
+}

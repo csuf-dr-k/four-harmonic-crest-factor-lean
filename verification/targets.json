@@ -1,0 +1,14 @@
+{
+  "schema": "research-private-archive/verify-targets-v1",
+  "lean_libs": [],
+  "targets": [
+    {
+      "file": "Research/Claim/Main.lean",
+      "declarations": [
+        {
+          "name": "CFM.Four.caseA"
+        }
+      ]
+    }
+  ]
+}
