@@ -2,7 +2,7 @@
 
 | Quantity | Exact value | Decimal approximation |
 | --- | --- | ---: |
-| Minimum absolute peak (Case A) | $K_4=m_\star/\sqrt{8}$ | 0.7209316134 |
+| Minimum absolute peak | $K_4=m_\star/\sqrt{8}$ | 0.7209316134 |
 | Minimum conventional crest factor | $2m_\star/\sqrt{8}$ | 1.441863227 |
 | Unscaled contact height | $m_\star$ | 2.0391025305 |
 | RMS for every phase choice | $1/2$ | 0.5 |
@@ -31,7 +31,7 @@ $(\cos\alpha,\sin\alpha,\cos\beta,\sin\beta,\cos\gamma,\sin\gamma)
 =(\varepsilon c_2,\varepsilon\eta s_2,c_3,\eta s_3,\varepsilon c_4,\varepsilon\eta s_4)$
 at the unique boxed root, with $\varepsilon,\eta\in\{-1,1\}$.
 
-**Result:** proved. First final verification (UTC) `2026-12-22T17:28:05+00:00`.
+Proof first verified in Lean at `2026-12-22T17:28:05+00:00` (UTC). The original proof snapshot is tagged `proof-v1` at commit `7ed3b3e8d4dc5e86f17b7164327f8868308ce3cd`.
 
 ## Lean result
 
@@ -59,20 +59,24 @@ The exact source and dependency pins are listed in `SHA256SUMS` and `lake-manife
 ## Reproduce
 
 On Linux, install Git, Bash, Python 3 and [Elan](https://lean-lang.org/install/manual/).
-Use a fresh clone of this repository at the publication commit. Run `bash verify.sh`.
+Clone this repository, check out the commit you want to verify, and run `bash verify.sh` from the repository root.
 The verifier fetches the pinned dependencies and the official Mathlib cache,
 recreates any generated certificates, builds the required libraries, and compares
 the elaborated statements and transitive axioms with the recorded results.
-It writes the dependency, audit and clean-room reports under `verification-run/`.
+The dependency report, axiom audit, and `verification-receipt.json` are written under `verification-run/`.
 
 Allow at least 15 GiB for Lean, Mathlib and a fresh package checkout. The first run
 requires an internet connection for the pinned downloads.
 
-The pinned verification checks CFM.Four.caseA and its transitive axioms from the self-contained Research/Claim/Main.lean. The Lean source embeds the exact centered-contraction and phase-cover certificates. Optional regeneration uses only public inputs and is documented in Research/Claim/REPLICATION.md.
+See the [optional certificate regeneration instructions](Research/Claim/REPLICATION.md).
 
 ## Citation and license
 
 Use `CITATION.cff` for attribution. See `LICENSE` for reuse terms.
+
+## Prior numerical results
+
+Ojarand, Min, and Annus reported a numerical crest-factor estimate for four equal-amplitude consecutive harmonics in Table 2. This repository gives the exact global minimum and a Lean-verified description of every minimizing phase vector. [Ojarand, Min, and Annus (2014), Table 2](https://doi.org/10.1088/0967-3334/35/6/1019).
 
 ## References
 
