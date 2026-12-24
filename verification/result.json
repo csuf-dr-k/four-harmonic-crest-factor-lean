@@ -1,7 +1,7 @@
 {
   "result": "proved",
   "first_verified_at": "2026-12-22T17:28:05+00:00",
-  "source_sha256": "943b1b665df2fc4738fa4ceb3d336d20e62de09f0af45171227e25e712e5e300",
+  "source_sha256": "837d35f57725f61bec8b5d50729559d9c07b349d0e6407929bf48a70d6e29dee",
   "declarations": [
     {
       "file": "Research/Claim/Main.lean",

@@ -39,7 +39,7 @@ theorem unitWave_gauge (a b c d t : ℝ) :
     show 3 * (2 * Real.pi * t + a) + (c - 3 * a) = 6 * Real.pi * t + c by ring,
     show 4 * (2 * Real.pi * t + a) + (d - 4 * a) = 8 * Real.pi * t + d by ring]
 
--- Adapted from the Apache-2.0 CFM.Two.paired_abs proof by Keaton Coletti and Pawel Kalczynski.
+-- Adapted from the Apache-2.0 CFM.Two.paired_abs [https://github.com/csuf-dr-k/two-harmonic-crest-factor-lean/blob/c08c67e5033821650e32a1687db20511fa218a65/Research/Claim/Main.lean] proof by Keaton Coletti and Pawel Kalczynski.
 private theorem paired_abs (u v : ℝ) : max |u + v| |-u + v| = |u| + |v| := by
   apply le_antisymm
   · exact max_le (abs_add_le _ _) (by simpa only [abs_neg] using abs_add_le (-u) v)
@@ -255,7 +255,7 @@ theorem feasible_iff_angular (a b c m : ℝ) :
       exact ⟨by linarith [(div_le_iff₀ hd).1 hx.2],
         by linarith [(le_div_iff₀ hd).1 hx.1]⟩
 
--- The integer period and floor representative arguments adapt CFM.Two (Apache-2.0),
+-- The integer period and floor representative arguments adapt CFM.Two [https://github.com/csuf-dr-k/two-harmonic-crest-factor-lean/blob/c08c67e5033821650e32a1687db20511fa218a65/Research/Claim/Main.lean] (Apache-2.0),
 -- by Keaton Coletti and Pawel Kalczynski.
 private theorem unitWave_add_int (a b c d t : ℝ) (n : ℤ) :
     unitWave a b c d (t + (n : ℝ)) = unitWave a b c d t := by
@@ -8815,7 +8815,7 @@ noncomputable def crestFactor (a b c d : ℝ) : ℝ := peak a b c d / rms a b c 
 private noncomputable def cosMode (n : ℤ) (c t : ℝ) : ℝ :=
   Real.cos ((n : ℝ) * (2 * Real.pi) * t + c)
 
--- The affine integral argument adapts CFM.Two (Apache-2.0).
+-- The affine integral argument adapts CFM.Two [https://github.com/csuf-dr-k/two-harmonic-crest-factor-lean/blob/c08c67e5033821650e32a1687db20511fa218a65/Research/Claim/Main.lean] (Apache-2.0).
 private theorem integral_cos_mode (n : ℤ) (hn : n ≠ 0) (c : ℝ) :
     (∫ t in (0 : ℝ)..1, cosMode n c t) = 0 := by
   unfold cosMode

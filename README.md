@@ -7,6 +7,9 @@
 | Unscaled contact height | $m_\star$ | 2.0391025305 |
 | RMS for every phase choice | $1/2$ | 0.5 |
 
+Case A uses the first four consecutive sine harmonics starting at the fundamental,
+with equal amplitudes and no DC term.
+
 The minimum is taken over all real phase quadruples of the first four sine harmonics, each with amplitude $1/\sqrt{8}$. The peak is the maximum magnitude over the closed unit period. The waveform RMS is $1/2$ for every phase choice, so its conventional crest factor is twice the absolute peak. These quantities are dimensionless for the stated amplitude normalization.
 
 The algebraic number $m_\star$ is the final coordinate of the unique tuple
@@ -63,6 +66,7 @@ Clone this repository, check out the commit you want to verify, and run `bash ve
 The verifier fetches the pinned dependencies and the official Mathlib cache,
 recreates any generated certificates, builds the required libraries, and compares
 the elaborated statements and transitive axioms with the recorded results.
+The main declaration is in `Research/Claim/Main.lean`.
 The dependency report, axiom audit, and `verification-receipt.json` are written under `verification-run/`.
 
 Allow at least 15 GiB for Lean, Mathlib and a fresh package checkout. The first run
@@ -73,6 +77,8 @@ See the [optional certificate regeneration instructions](Research/Claim/REPLICAT
 ## Citation and license
 
 Use `CITATION.cff` for attribution. See `LICENSE` for reuse terms.
+
+The source credits lemmas adapted from the [two-harmonic Lean proof](https://github.com/csuf-dr-k/two-harmonic-crest-factor-lean/blob/c08c67e5033821650e32a1687db20511fa218a65/Research/Claim/Main.lean) by Keaton Coletti and Pawel Kalczynski (Apache-2.0).
 
 ## Prior numerical results
 
